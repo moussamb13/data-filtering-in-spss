@@ -1,0 +1,59 @@
+***********************************************************************************
+*This peace of code to paste in the SPSS Syntax will create a new column for the science teacher *based on the presence of teaching attributes in the "Active programs of study field"
+
+* Create the TeacherFlag column.
+
+STRING TeacherFlag (A20).
+
+* Set to No by default.
+COMPUTE TeacherFlag = 'No'.
+EXECUTE.
+
+* Now assign Yes for matching cases.
+DO IF (CHAR.INDEX(ActiveProgramsofStudy, "teacher") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "Teacher") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "TEACHER") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "teaching") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "Teaching") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "TEACHING") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "secondary education") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "Secondary Education") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "SECONDARY EDUCATION") > 0).
+    COMPUTE TeacherFlag = 'Yes'.
+END IF.
+EXECUTE.
+
+
+**********************************************************************************
+*This peace of code to paste in the SPSS Syntax will create a new column for the science students *based on the presence of scientific major/minor in the "Active programs of study field" and mark them
+
+
+* Create a new string variable with a NEW NAME.
+STRING ScienceFlag2 (A20).
+
+* Set default value 'No'.
+COMPUTE ScienceFlag2 = 'No'.
+EXECUTE.
+
+* Set value 'Yes' if matching science majors.
+DO IF (CHAR.INDEX(ActiveProgramsofStudy, "biology") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "Biology") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "BIOLOGY") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "math") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "Math") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "MATH") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "physics") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "Physics") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "PHYSICS") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "chem") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "Chem") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "CHEM") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "geosciences") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "Geosciences") > 0 OR
+       CHAR.INDEX(ActiveProgramsofStudy, "GEOSCIENCES") > 0).
+    COMPUTE ScienceFlag2 = 'Yes'.
+END IF.
+EXECUTE.
+*********************************************************************************
+codes for proj2.txt
+Displaying codes for proj2.txt.
